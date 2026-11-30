@@ -1,0 +1,87 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    background-color: #f4f1ea;
+    color: #16202b;
+}
+
+header {
+    background-color: #14314f;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px 16px;
+}
+
+.instrucoes {
+    background-color: #ffffff;
+    border-left: 4px solid #b4682c;
+    padding: 12px 20px;
+    margin-bottom: 24px;
+}
+
+.instrucoes h2 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.jogo {
+    text-align: center;
+}
+
+.dica {
+    font-size: 18px;
+}
+
+.palavra {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0;
+}
+
+.letra {
+    width: 36px;
+    border-bottom: 3px solid #14314f;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    min-height: 42px;
+}
+
+.teclado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.tecla {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    background-color: #14314f;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.tecla:hover {
+    background-color: #b4682c;
+}

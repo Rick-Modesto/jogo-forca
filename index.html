@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Forca</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header>
+        <h1>Jogo da Forca</h1>
+    </header>
+
+    <main>
+        <section class="instrucoes">
+            <h2>Como jogar</h2>
+            <p>Descubra a palavra secreta antes que o boneco seja enforcado.</p>
+            <p>Clique nas letras ou use o teclado do computador. Cada letra errada desenha uma parte do boneco. Com <strong>6 erros</strong>, você perde.</p>
+        </section>
+
+        <section class="jogo">
+            <p class="dica">Dica: <span id="dica"></span></p>
+
+            <div id="palavra" class="palavra"></div>
+
+            <div id="teclado" class="teclado"></div>
+        </section>
+    </main>
+
+    <script src="js/jogo.js"></script>
+</body>
+</html>
