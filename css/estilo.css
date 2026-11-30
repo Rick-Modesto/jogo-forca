@@ -85,3 +85,15 @@ main {
 .tecla:hover {
     background-color: #b4682c;
 }
+
+.tecla:disabled {
+    cursor: default;
+}
+
+.tecla.acerto {
+    background-color: #2e7d32;
+}
+
+.tecla.erro {
+    background-color: #c62828;
+}

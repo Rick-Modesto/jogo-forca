@@ -55,8 +55,49 @@ function criarTeclado() {
         const botao = document.createElement("button");
         botao.textContent = letra;
         botao.classList.add("tecla");
+
+        // Quando o jogador clica no botão, tenta aquela letra
+        botao.addEventListener("click", function () {
+            tentarLetra(letra);
+        });
+
         elementoTeclado.appendChild(botao);
     }
+}
+
+// Procura o botão do teclado que tem uma determinada letra
+function buscarBotao(letra) {
+    const botoes = elementoTeclado.querySelectorAll(".tecla");
+
+    for (const botao of botoes) {
+        if (botao.textContent === letra) {
+            return botao;
+        }
+    }
+
+    return null;
+}
+
+// Registra a tentativa de uma letra e atualiza a tela
+function tentarLetra(letra) {
+    // Se a letra já foi tentada, não faz nada
+    if (estado.letrasTentadas.includes(letra)) {
+        return;
+    }
+
+    estado.letrasTentadas.push(letra);
+
+    // Desativa o botão e pinta de verde (acerto) ou vermelho (erro)
+    const botao = buscarBotao(letra);
+    botao.disabled = true;
+
+    if (estado.palavraSecreta.includes(letra)) {
+        botao.classList.add("acerto");
+    } else {
+        botao.classList.add("erro");
+    }
+
+    mostrarPalavra();
 }
 
 // Prepara uma nova partida
