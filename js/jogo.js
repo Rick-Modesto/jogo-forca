@@ -206,4 +206,24 @@ function iniciarJogo() {
 // O botão "Jogar de novo" começa uma nova partida sem recarregar a página
 botaoReiniciar.addEventListener("click", iniciarJogo);
 
+// Teclado físico: as letras fazem uma tentativa; Enter recomeça quando a partida acaba
+document.addEventListener("keydown", function (evento) {
+    // Ignora atalhos como Ctrl+R, para não atrapalhar o navegador
+    if (evento.ctrlKey || evento.altKey || evento.metaKey) {
+        return;
+    }
+
+    if (evento.key === "Enter" && estado.fimDeJogo) {
+        evento.preventDefault();
+        iniciarJogo();
+        return;
+    }
+
+    const letra = evento.key.toUpperCase();
+
+    if (letra.length === 1 && alfabeto.includes(letra)) {
+        tentarLetra(letra);
+    }
+});
+
 iniciarJogo();
