@@ -18,7 +18,8 @@ const estado = {
     palavraSecreta: "",
     dica: "",
     letrasTentadas: [],
-    erros: 0
+    erros: 0,
+    fimDeJogo: false
 };
 
 // Elementos da página que o JavaScript vai atualizar
@@ -27,6 +28,7 @@ const elementoDica = document.querySelector("#dica");
 const elementoTeclado = document.querySelector("#teclado");
 const elementoErros = document.querySelector("#erros");
 const partesDoBoneco = document.querySelectorAll(".parte");
+const elementoMensagem = document.querySelector("#mensagem");
 
 // Escolhe uma palavra aleatória da lista
 function sortearPalavra() {
@@ -35,8 +37,9 @@ function sortearPalavra() {
     estado.dica = palavras[indice].dica;
 }
 
-// Mostra a palavra na tela: letras já descobertas aparecem, as outras ficam vazias
-function mostrarPalavra() {
+// Mostra a palavra na tela: letras já descobertas aparecem, as outras ficam vazias.
+// Se revelarTudo for true (quando o jogador perde), mostra também as letras que faltaram.
+function mostrarPalavra(revelarTudo = false) {
     elementoPalavra.innerHTML = "";
 
     for (const letra of estado.palavraSecreta) {
@@ -45,6 +48,9 @@ function mostrarPalavra() {
 
         if (estado.letrasTentadas.includes(letra)) {
             caixa.textContent = letra;
+        } else if (revelarTudo) {
+            caixa.textContent = letra;
+            caixa.classList.add("faltou");
         }
 
         elementoPalavra.appendChild(caixa);
@@ -98,10 +104,62 @@ function desenharBoneco() {
     }
 }
 
+// Mostra uma mensagem abaixo da palavra. O tipo ("vitoria" ou "derrota") define a cor.
+function mostrarMensagem(texto, tipo) {
+    elementoMensagem.textContent = texto;
+    elementoMensagem.classList.remove("vitoria", "derrota");
+
+    if (tipo) {
+        elementoMensagem.classList.add(tipo);
+    }
+}
+
+// Desativa todas as teclas, para o jogador não continuar depois do fim
+function desativarTeclado() {
+    const botoes = elementoTeclado.querySelectorAll(".tecla");
+
+    for (const botao of botoes) {
+        botao.disabled = true;
+    }
+}
+
+// Confere se todas as letras da palavra já foram descobertas
+function palavraCompleta() {
+    for (const letra of estado.palavraSecreta) {
+        if (!estado.letrasTentadas.includes(letra)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Termina a partida mostrando o resultado
+function encerrarJogo(venceu) {
+    estado.fimDeJogo = true;
+    desativarTeclado();
+
+    if (venceu) {
+        mostrarMensagem("Parabéns, você acertou a palavra!", "vitoria");
+    } else {
+        mostrarPalavra(true);
+        mostrarMensagem("Você perdeu! A palavra era " + estado.palavraSecreta + ".", "derrota");
+    }
+}
+
+// Depois de cada jogada, confere se o jogador ganhou ou perdeu
+function verificarFimDeJogo() {
+    if (palavraCompleta()) {
+        encerrarJogo(true);
+    } else if (estado.erros >= LIMITE_ERROS) {
+        encerrarJogo(false);
+    }
+}
+
 // Registra a tentativa de uma letra e atualiza a tela
 function tentarLetra(letra) {
-    // Se a letra já foi tentada, não faz nada
-    if (estado.letrasTentadas.includes(letra)) {
+    // Se a partida acabou ou a letra já foi tentada, não faz nada
+    if (estado.fimDeJogo || estado.letrasTentadas.includes(letra)) {
         return;
     }
 
@@ -121,18 +179,21 @@ function tentarLetra(letra) {
     }
 
     mostrarPalavra();
+    verificarFimDeJogo();
 }
 
 // Prepara uma nova partida
 function iniciarJogo() {
     estado.letrasTentadas = [];
     estado.erros = 0;
+    estado.fimDeJogo = false;
     sortearPalavra();
     elementoDica.textContent = estado.dica;
     mostrarPalavra();
     criarTeclado();
     atualizarErros();
     desenharBoneco();
+    mostrarMensagem("", "");
 }
 
 iniciarJogo();

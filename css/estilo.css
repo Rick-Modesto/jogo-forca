@@ -91,6 +91,25 @@ main {
     min-height: 42px;
 }
 
+/* Letras que o jogador não descobriu, mostradas quando ele perde */
+.letra.faltou {
+    color: #c62828;
+}
+
+.mensagem {
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 28px;
+}
+
+.mensagem.vitoria {
+    color: #2e7d32;
+}
+
+.mensagem.derrota {
+    color: #c62828;
+}
+
 .teclado {
     display: flex;
     flex-wrap: wrap;
