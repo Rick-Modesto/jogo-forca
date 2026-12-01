@@ -29,10 +29,17 @@ const elementoTeclado = document.querySelector("#teclado");
 const elementoErros = document.querySelector("#erros");
 const partesDoBoneco = document.querySelectorAll(".parte");
 const elementoMensagem = document.querySelector("#mensagem");
+const botaoReiniciar = document.querySelector("#reiniciar");
 
-// Escolhe uma palavra aleatória da lista
+// Escolhe uma palavra aleatória da lista, diferente da palavra da partida anterior
 function sortearPalavra() {
-    const indice = Math.floor(Math.random() * palavras.length);
+    const palavraAnterior = estado.palavraSecreta;
+    let indice;
+
+    do {
+        indice = Math.floor(Math.random() * palavras.length);
+    } while (palavras[indice].palavra === palavraAnterior);
+
     estado.palavraSecreta = palavras[indice].palavra;
     estado.dica = palavras[indice].dica;
 }
@@ -195,5 +202,8 @@ function iniciarJogo() {
     desenharBoneco();
     mostrarMensagem("", "");
 }
+
+// O botão "Jogar de novo" começa uma nova partida sem recarregar a página
+botaoReiniciar.addEventListener("click", iniciarJogo);
 
 iniciarJogo();

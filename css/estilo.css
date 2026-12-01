@@ -144,3 +144,19 @@ main {
 .tecla.erro {
     background-color: #c62828;
 }
+
+.botao-reiniciar {
+    margin-top: 24px;
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    background-color: #b4682c;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.botao-reiniciar:hover {
+    background-color: #14314f;
+}
