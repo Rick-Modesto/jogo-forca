@@ -42,6 +42,34 @@ main {
     text-align: center;
 }
 
+.desenho {
+    width: 200px;
+    height: 220px;
+}
+
+.estrutura,
+.parte {
+    stroke: #14314f;
+    stroke-width: 4;
+    stroke-linecap: round;
+    fill: none;
+}
+
+/* As partes do boneco começam escondidas; o JavaScript adiciona a classe "visivel" */
+.parte {
+    visibility: hidden;
+}
+
+.parte.visivel {
+    visibility: visible;
+}
+
+.placar {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 4px 0;
+}
+
 .dica {
     font-size: 18px;
 }

@@ -11,18 +11,22 @@ const palavras = [
 ];
 
 const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const LIMITE_ERROS = 6;
 
 // Estado do jogo: tudo que muda durante a partida fica guardado neste objeto
 const estado = {
     palavraSecreta: "",
     dica: "",
-    letrasTentadas: []
+    letrasTentadas: [],
+    erros: 0
 };
 
 // Elementos da página que o JavaScript vai atualizar
 const elementoPalavra = document.querySelector("#palavra");
 const elementoDica = document.querySelector("#dica");
 const elementoTeclado = document.querySelector("#teclado");
+const elementoErros = document.querySelector("#erros");
+const partesDoBoneco = document.querySelectorAll(".parte");
 
 // Escolhe uma palavra aleatória da lista
 function sortearPalavra() {
@@ -78,6 +82,22 @@ function buscarBotao(letra) {
     return null;
 }
 
+// Mostra quantos erros o jogador já cometeu
+function atualizarErros() {
+    elementoErros.textContent = estado.erros;
+}
+
+// Mostra uma parte do boneco para cada erro e esconde as outras
+function desenharBoneco() {
+    for (let i = 0; i < partesDoBoneco.length; i++) {
+        if (i < estado.erros) {
+            partesDoBoneco[i].classList.add("visivel");
+        } else {
+            partesDoBoneco[i].classList.remove("visivel");
+        }
+    }
+}
+
 // Registra a tentativa de uma letra e atualiza a tela
 function tentarLetra(letra) {
     // Se a letra já foi tentada, não faz nada
@@ -95,6 +115,9 @@ function tentarLetra(letra) {
         botao.classList.add("acerto");
     } else {
         botao.classList.add("erro");
+        estado.erros++;
+        atualizarErros();
+        desenharBoneco();
     }
 
     mostrarPalavra();
@@ -103,10 +126,13 @@ function tentarLetra(letra) {
 // Prepara uma nova partida
 function iniciarJogo() {
     estado.letrasTentadas = [];
+    estado.erros = 0;
     sortearPalavra();
     elementoDica.textContent = estado.dica;
     mostrarPalavra();
     criarTeclado();
+    atualizarErros();
+    desenharBoneco();
 }
 
 iniciarJogo();

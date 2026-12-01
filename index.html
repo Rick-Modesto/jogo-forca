@@ -19,6 +19,24 @@
         </section>
 
         <section class="jogo">
+            <svg class="desenho" viewBox="0 0 200 220" role="img" aria-label="Desenho da forca">
+                <!-- Estrutura da forca: sempre visível -->
+                <line class="estrutura" x1="20" y1="210" x2="120" y2="210" />
+                <line class="estrutura" x1="50" y1="210" x2="50" y2="20" />
+                <line class="estrutura" x1="50" y1="20" x2="140" y2="20" />
+                <line class="estrutura" x1="140" y1="20" x2="140" y2="45" />
+
+                <!-- Partes do boneco: aparecem uma a cada erro, nesta ordem -->
+                <circle class="parte" cx="140" cy="65" r="20" />
+                <line class="parte" x1="140" y1="85" x2="140" y2="140" />
+                <line class="parte" x1="140" y1="100" x2="115" y2="125" />
+                <line class="parte" x1="140" y1="100" x2="165" y2="125" />
+                <line class="parte" x1="140" y1="140" x2="120" y2="175" />
+                <line class="parte" x1="140" y1="140" x2="160" y2="175" />
+            </svg>
+
+            <p class="placar">Erros: <span id="erros">0</span> de 6</p>
+
             <p class="dica">Dica: <span id="dica"></span></p>
 
             <div id="palavra" class="palavra"></div>
